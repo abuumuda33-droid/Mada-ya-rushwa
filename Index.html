@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Rushwa Katika Jamii - Athari na Mapambano</title>
+    <!-- Font Awesome 6 (Free Icons) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <!-- Google Fonts: Poppins & Open Sans -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(145deg, #f5f7fc 0%, #eef2f6 100%);
+            font-family: 'Inter', sans-serif;
+            color: #1e2a3e;
+            line-height: 1.5;
+            scroll-behavior: smooth;
+        }
+
+        /* container kuu */
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 2rem 1.5rem 4rem;
+        }
+
+        /* header / banner */
+        .hero {
+            text-align: center;
+            margin-bottom: 3rem;
+            padding: 2rem 1rem;
+            background: rgba(255,255,255,0.7);
+            backdrop-filter: blur(4px);
+            border-radius: 64px 32px 64px 32px;
+            box-shadow: 0 20px 35px -12px rgba(0,0,0,0.1);
+            border: 1px solid rgba(255,255,255,0.6);
+        }
+
+        .hero-icon {
+            font-size: 3.5rem;
+            color: #b91c1c;
+            background: #fff0f0;
+            width: 85px;
+            height: 85px;
+            line-height: 85px;
+            border-radius: 50%;
+            margin: 0 auto 1rem;
+            box-shadow: 0 8px 18px rgba(185,28,28,0.2);
+        }
+
+        h1 {
+            font-family: 'Poppins', sans-serif;
+            font-size: 2.6rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #991b1b, #d97706);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            letter-spacing: -0.01em;
+        }
+
+        .subhead {
+            font-size: 1.2rem;
+            color: #2d3e50;
+            max-width: 700px;
+            margin: 1rem auto 0;
+            font-weight: 500;
+            background: rgba(255,255,240,0.7);
+            padding: 0.5rem 1.2rem;
+            border-radius: 60px;
+            display: inline-block;
+        }
+
+        /* kadiri card grid */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 1.8rem;
+            margin: 3rem 0 3rem;
+        }
+
+        .stat-card {
+            background: white;
+            border-radius: 2rem;
+            padding: 1.5rem 1rem;
+            text-align: center;
+            box-shadow: 0 12px 24px -12px rgba(0,0,0,0.1);
+            transition: transform 0.25s ease, box-shadow 0.3s;
+            border-bottom: 4px solid #e07c1f;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 24px 36px -14px rgba(0,0,0,0.2);
+        }
+
+        .stat-number {
+            font-size: 2.8rem;
+            font-weight: 800;
+            color: #b45309;
+            font-family: 'Poppins', monospace;
+        }
+
+        .stat-label {
+            font-weight: 600;
+            margin-top: 0.5rem;
+            color: #1e293b;
+        }
+
+        .stat-desc {
+            font-size: 0.85rem;
+            color: #4a5b6e;
+            margin-top: 0.4rem;
+        }
+
+        /* sehemu za mada kuu */
+        .section-title {
+            font-size: 1.9rem;
+            font-weight: 700;
+            font-family: 'Poppins', sans-serif;
+            margin: 2.5rem 0 1.2rem 0;
+            position: relative;
+            display: inline-block;
+            color: #0f2b3d;
+        }
+        .section-title i {
+            color: #c2410c;
+            margin-right: 12px;
+        }
+        .section-title:after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 0;
+            width: 70px;
+            height: 4px;
+            background: #e67e22;
+            border-radius: 4px;
+        }
+
+        .cards-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin: 1.5rem 0 2rem;
+        }
+
+        .info-card {
+            background: white;
+            border-radius: 28px;
+            overflow: hidden;
+            transition: all 0.2s;
+            box-shadow: 0 10px 20px -8px rgba(0,0,0,0.08);
+            border: 1px solid #f0e9df;
+        }
+
+        .card-header {
+            padding: 1.3rem 1.5rem 0.6rem;
+            background: #fffbf5;
+            border-left: 6px solid #dc7a2c;
+        }
+        .card-header h3 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .card-body {
+            padding: 1.2rem 1.5rem 1.8rem;
+            color: #2c3e44;
+        }
+        .card-body p {
+            margin-bottom: 1rem;
+        }
+        .badge-list {
+            list-style: none;
+            margin-top: 1rem;
+        }
+        .badge-list li {
+            margin-bottom: 0.7rem;
+            display: flex;
+            align-items: baseline;
+            gap: 12px;
+        }
+        .badge-list li i {
+            color: #e67e22;
+            width: 22px;
+            font-size: 1rem;
+        }
+
+        /* quote block */
+        .quote-block {
+            background: linear-gradient(120deg, #fef5e7, #fff4e6);
+            border-radius: 2rem;
+            padding: 2rem 2rem;
+            margin: 2.5rem 0;
+            text-align: center;
+            border: 1px solid #ffdec2;
+            box-shadow: 0 8px 18px rgba(0,0,0,0.05);
+        }
+        .quote-text {
+            font-size: 1.3rem;
+            font-style: italic;
+            font-weight: 500;
+            color: #7b2e00;
+        }
+        .quote-author {
+            margin-top: 1rem;
+            font-weight: 600;
+            letter-spacing: 1px;
+        }
+
+        /* hatua za kupambana */
+        .steps {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.2rem;
+            justify-content: center;
+            margin: 2rem 0 1.5rem;
+        }
+        .step-item {
+            background: white;
+            flex: 1 1 200px;
+            padding: 1.5rem 1rem;
+            text-align: center;
+            border-radius: 28px;
+            transition: all 0.2s;
+            border: 1px solid #ffe2c4;
+        }
+        .step-num {
+            background: #d97706;
+            width: 44px;
+            height: 44px;
+            font-weight: bold;
+            font-size: 1.5rem;
+            color: white;
+            border-radius: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1rem;
+        }
+
+        /* footer na cta */
+        .cta-panel {
+            background: #1e2f3c;
+            border-radius: 2rem;
+            padding: 2rem 2rem;
+            margin-top: 3rem;
+            color: #fef9e6;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1.5rem;
+        }
+        .cta-text h3 {
+            font-size: 1.6rem;
+            font-weight: 700;
+        }
+        .btn {
+            background: #f97316;
+            border: none;
+            padding: 0.9rem 2rem;
+            border-radius: 60px;
+            font-weight: 700;
+            font-size: 1rem;
+            color: white;
+            cursor: pointer;
+            transition: background 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-family: inherit;
+        }
+        .btn:hover {
+            background: #ea580c;
+            transform: scale(0.98);
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 3rem;
+            padding-top: 2rem;
+            font-size: 0.85rem;
+            color: #5a6e7c;
+            border-top: 1px solid #ddd6cd;
+        }
+
+        @media (max-width: 700px) {
+            h1 { font-size: 2rem; }
+            .section-title { font-size: 1.6rem; }
+            .hero-icon { width: 65px; height: 65px; line-height: 65px; font-size: 2.2rem; }
+            .container { padding: 1rem 1rem 2rem; }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <!-- Header / Intro -->
+    <div class="hero">
+        <div class="hero-icon">
+            <i class="fas fa-handcuffs"></i>
+        </div>
+        <h1>Rushwa Katika Jamii</h1>
+        <div class="subhead">
+            <i class="fas fa-balance-scale"></i> Sumu ya maendeleo & uadilifu
+        </div>
+        <p style="max-width: 750px; margin: 1.5rem auto 0; font-weight: 500;">Rushwa imekuwa changamoto kubwa inayoathiri uchumi, haki, na maisha ya kila siku. Tunaichambua athari zake na tunatoa wito wa kupambana nayo kwa pamoja.</p>
+    </div>
+
+    <!-- Takwimu muhimu (visual) -->
+    <div class="stats-grid">
+        <div class="stat-card">
+            <div class="stat-number">$2.6T</div>
+            <div class="stat-label">Hasara ya uchumi duniani</div>
+            <div class="stat-desc">Takriban dola bilioni 2,6 kila mwaka hupotea kutokana na rushwa (World Bank)</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-number">>70%</div>
+            <div class="stat-label">Wananchi wanaoamini rushwa imeongezeka</div>
+            <div class="stat-desc">Afrika Mashariki, zaidi ya 70% wanaona rushwa ni tatizo kubwa</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-number">+30%</div>
+            <div class="stat-label">Gharama za huduma</div>
+            <div class="stat-desc">Rushwa huongeza gharama za miradi ya umma kwa zaidi ya asilimia 30</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-number">#1</div>
+            <div class="stat-label">Kikwazo cha biashara</div>
+            <div class="stat-desc">Rushwa ni kikwazo kikuu kwa uwekezaji na ukuaji wa uchumi</div>
+        </div>
+    </div>
+
+    <!-- Aina na athari za rushwa -->
+    <div>
+        <div class="section-title">
+            <i class="fas fa-skull-crosswalk"></i> Athari za Rushwa Kwa Jamii
+        </div>
+        <div class="cards-container">
+            <div class="info-card">
+                <div class="card-header">
+                    <h3><i class="fas fa-coins" style="color:#d97706;"></i> Uchumi na Maendeleo</h3>
+                </div>
+                <div class="card-body">
+                    <p>Rushwa hupotosha soko, inazuia ushindani wa haki na kupunguza uwekezaji. Fedha za umma zinazokusudiwa kwa shule, barabara na hospitali huingia mifukoni mwa watu wachache.</p>
+                    <ul class="badge-list">
+                        <li><i class="fas fa-chart-line"></i> Kupungua kwa Pato la Taifa kwa 2-5%</li>
+                        <li><i class="fas fa-building"></i> Miradi duni na gharama kubwa</li>
+                        <li><i class="fas fa-hand-holding-usd"></i> Umaskini unaozidi kuwa mbaya</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="info-card">
+                <div class="card-header">
+                    <h3><i class="fas fa-gavel"></i> Haki na Utawala</h3>
+                </div>
+                <div class="card-body">
+                    <p>Rushwa inadhoofisha mfumo wa mahakama na sheria. Watu wasio na uwezo wa kutoa hongo hawapati haki, na matumaini kwa taasisi za serikali yanapotea.</p>
+                    <ul class="badge-list">
+                        <li><i class="fas fa-balance-scale"></i> Ubaguzi wa kijamii katika haki</li>
+                        <li><i class="fas fa-vote-yea"></i> Uchaguzi na rushwa ya kisiasa</li>
+                        <li><i class="fas fa-fist-raised"></i> Ghasia na machafuko ya kijamii</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="info-card">
+                <div class="card-header">
+                    <h3><i class="fas fa-heart-broken"></i> Maisha ya Kila Siku</h3>
+                </div>
+                <div class="card-body">
+                    <p>Kuanzia huduma za afya, elimu hadi polisi – rushwa huwalazimu wananchi kulipa "haramu" ili kupata haki zao za msingi. Hii inaongeza mateso kwa maskini.</p>
+                    <ul class="badge-list">
+                        <li><i class="fas fa-hospital-user"></i> Dawa na huduma bandia</li>
+                        <li><i class="fas fa-school"></i> Kuuza nafasi za shule na matokeo</li>
+                        <li><i class="fas fa-tachometer-alt"></i> Udhaifu wa huduma za umma</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Sababu za rushwa -->
+    <div class="section-title">
+        <i class="fas fa-question-circle"></i> Sababu Zinazochochea Rushwa
+    </div>
+    <div class="cards-container">
+        <div class="info-card">
+            <div class="card-header"><h3><i class="fas fa-lock-open"></i> Udhaifu wa Mifumo</h3></div>
+            <div class="card-body">
+                <p>Ukosefu wa uwazi na uwajibikaji katika taasisi za serikali huwezesha rushwa kustawi. Mifumo dhaifu ya ukaguzi na udhibiti haitoi adhabu za kutosha.</p>
+            </div>
+        </div>
+        <div class="info-card">
+            <div class="card-header"><h3><i class="fas fa-money-bill-wave"></i> Umaskini na Kukosa Fursa</h3></div>
+            <div class="card-body">
+                <p>Katika jamii zenye ukosefu wa ajira na umaskini mkubwa, watu wanaweza kugeukia rushwa kama njia ya kuishi, na watawala huchukua fursa hiyo kudai hongo.</p>
+            </div>
+        </div>
+        <div class="info-card">
+            <div class="card-header"><h3><i class="fas fa-users-slash"></i> Utamaduni wa Kukubaliana</h3></div>
+            <div class="card-body">
+                <p>Wakati mwingine jamii hukubali rushwa kama "kawaida" au "njia ya kutatua matatizo", na tabia hiyo huchochea mzunguko mbaya unaoendelea kizazi hadi kizazi.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Nukuu / Sauti ya kuhamasisha -->
+    <div class="quote-block">
+        <i class="fas fa-quote-left" style="font-size: 2rem; color:#d97706; opacity:0.5;"></i>
+        <div class="quote-text">“Rushwa siyo tu wizi wa fedha, bali ni wizi wa maisha, matumaini na mustakabali wa vizazi vijavyo.”</div>
+        <div class="quote-author">— Mwanaharakati wa Kupambana na Rushwa, Afrika</div>
+    </div>
+
+    <!-- Hatua za kupambana na rushwa -->
+    <div class="section-title">
+        <i class="fas fa-fist-raised"></i> Jinsi ya Kupambana na Rushwa?
+    </div>
+    <div class="steps">
+        <div class="step-item">
+            <div class="step-num">1</div>
+            <h4>Kuimarisha Sheria</h4>
+            <p>Tume huru za kupambana na rushwa, adhabu kali na ulinzi wa watoa taarifa.</p>
+        </div>
+        <div class="step-item">
+            <div class="step-num">2</div>
+            <h4>Uwazi na Teknolojia</h4>
+            <p>Matumizi ya mifumo ya kidijitali kwa manunuzi ya umma, malipo ya mkondoni na kuripoti fedha za serikali.</p>
+        </div>
+        <div class="step-item">
+            <div class="step-num">3</div>
+            <h4>Elimu ya Maadili</h4>
+            <p>Kuhamasisha uadilifu shuleni, vijijini na mijini ili kubadilisha mitazamo ya jamii.</p>
+        </div>
+        <div class="step-item">
+            <div class="step-num">4</div>
+            <h4>Ushirikishwaji wa Wananchi</h4>
+            <p>Vikundi vya jamii, asasi za kiraia na vyombo vya habari kuwa macho na kuripoti rushwa.</p>
+        </div>
+    </div>
+
+    <!-- Mfano halisi / changamoto za kijamii -->
+    <div style="background: #faf3e8; border-radius: 32px; padding: 1.5rem 2rem; margin: 2rem 0;">
+        <div style="display: flex; align-items: center; gap: 12px; flex-wrap: wrap;">
+            <i class="fas fa-chalkboard-user" style="font-size: 2rem; color:#b45309;"></i>
+            <h3 style="font-size: 1.5rem; margin:0;">Mfano Halisi: Rushwa ya Kukataa Haki za Elimu</h3>
+        </div>
+        <p style="margin-top: 1rem;">Katika baadhi ya mikoa, wazazi hulazimika kutoa "hongo" kwa walimu ili watoto wao wapate maswali ya mtihani au kuhakikishiwa nafasi shule za serikali. Hii inaongeza kiwango cha kuacha shule na kuzidisha ukosefu wa usawa. Kupambana na tabia hii kunahitaji ushirikiano wa wazazi, walimu waadilifu na mfumo wa ukaguzi wa kujitegemea.</p>
+    </div>
+
+    <!-- Call to Action + ushiriki -->
+    <div class="cta-panel">
+        <div class="cta-text">
+            <h3><i class="fas fa-bullhorn"></i> Wewe unaweza kuleta mabadiliko!</h3>
+            <p>Kataa kutoa au kukubali rushwa. Ripoti matukio na ushiriki katika kampeni za uwazi.</p>
+        </div>
+        <button class="btn" id="alertBtn">
+            <i class="fas fa-envelope-open-text"></i> Ahadi Yangu ya Kupambana na Rushwa
+        </button>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <p><i class="fas fa-globe-africa"></i> Tujenge jamii yenye uwazi, uwajibikaji na haki kwa wote. | #ZeroCorruption</p>
+        <p style="margin-top: 8px;">© 2025 - Mada maalum kuhusu rushwa katika jamii. Taarifa zinatoka kwa Tume za Umoja wa Mataifa na Benki ya Dunia.</p>
+    </footer>
+</div>
+
+<!-- Modal kidogo kwa ajili ya maingiliano / ahadi -->
+<div id="commitmentModal" style="display: none; position: fixed; top:0; left:0; width:100%; height:100%; background: rgba(0,0,0,0.6); backdrop-filter: blur(5px); align-items: center; justify-content: center; z-index: 1000;">
+    <div style="background: white; max-width: 460px; width: 90%; border-radius: 2rem; padding: 2rem 1.8rem; text-align: center; box-shadow: 0 30px 45px rgba(0,0,0,0.3); position: relative;">
+        <i class="fas fa-hand-peace" style="font-size: 3rem; color:#d97706;"></i>
+        <h3 style="margin: 0.8rem 0 0.5rem;">Ninaahidi Kupinga Rushwa</h3>
+        <p style="margin-bottom: 1rem;">Kwa nguvu zangu zote, nitaanza kwa kutenda kwa uadilifu na kukataa rushwa popote inapojitokeza. Pamoja tunaweza.</p>
+        <input type="text" id="nameInput" placeholder="Jina lako (hiari)" style="width: 100%; padding: 12px 15px; border-radius: 60px; border: 1px solid #ddd; margin: 15px 0; font-size: 1rem;">
+        <div style="display: flex; gap: 12px; justify-content: center;">
+            <button id="closeModalBtn" style="background:#e2e8f0; border: none; padding: 0.6rem 1.5rem; border-radius: 40px; font-weight: 600; cursor: pointer;">Funga</button>
+            <button id="commitBtn" style="background:#d97706; border: none; padding: 0.6rem 1.5rem; border-radius: 40px; color: white; font-weight: 600; cursor: pointer;">Toa Ahadi</button>
+        </div>
+        <small style="display: block; margin-top: 1rem; color: #555;">Kubonyeza "Toa Ahadi" kunamaanisha unajiunga na wapiganaji wa ukweli</small>
+    </div>
+</div>
+
+<script>
+    // modal logic
+    const modal = document.getElementById('commitmentModal');
+    const alertBtn = document.getElementById('alertBtn');
+    const closeModalBtn = document.getElementById('closeModalBtn');
+    const commitBtn = document.getElementById('commitBtn');
+    const nameInput = document.getElementById('nameInput');
+
+    function showModal() {
+        modal.style.display = 'flex';
+    }
+    function hideModal() {
+        modal.style.display = 'none';
+    }
+
+    alertBtn.addEventListener('click', showModal);
+    closeModalBtn.addEventListener('click', hideModal);
+    commitBtn.addEventListener('click', function() {
+        let name = nameInput.value.trim();
+        if(name === "") name = "Rais wa maadili";
+        // simple alert to confirm commitment
+        alert(`Asante ${name} kwa kuahidi kupambana na rushwa! Hatua ndogo ndogo zinaanzisha mabadiliko makubwa. Tushirikishe ujumbe huu.`);
+        hideModal();
+        nameInput.value = "";
+    });
+
+    // Close modal when clicking outside the content (optional)
+    window.addEventListener('click', function(e) {
+        if(e.target === modal) {
+            hideModal();
+        }
+    });
+
+    // smooth scroll effect for any anchor if needed (just elegance)
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function(e) {
+            const target = document.querySelector(this.getAttribute('href'));
+            if(target) {
+                e.preventDefault();
+                target.scrollIntoView({ behavior: 'smooth' });
+            }
+        });
+    });
+</script>
+</body>
+</html>
